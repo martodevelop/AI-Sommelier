@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycahe__/
+*.py[code]
+*.npz
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.gguf
+.DS_Store
+*.txt
