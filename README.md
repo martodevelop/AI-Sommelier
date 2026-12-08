@@ -1,5 +1,6 @@
 # AI-Sommelier-Prevedere la qualità del vino
-In questo notebook utilizzeremo un dataset sul vino proveniente da Kaggle per prevedere i punteggi di qualità assegnati dai sommelier (esseri umani).
+Costruiremo, addestreremo e salveremo una rete neurale artificiale (MLP — Multi-Layer Perceptron) con TensorFlow / Keras per classificare la qualità del vino rosso (winequality-red.csv) a partire dalle sue proprietà chimiche (acidità, alcol, solfati, pH, ecc.).
+Utilizzeremo un dataset sul vino proveniente da Kaggle per prevedere i punteggi di qualità assegnati dai sommelier (esseri umani).
 https://www.kaggle.com/datasets/yasserh/wine-quality-dataset
 
 ## Configurazione
@@ -41,8 +42,20 @@ We then use the prebuilt function train_test_split to split the dataset randomly
 
 X_train, X_test, y_train, y_test = train_test_split(X_scaled, y, test_size=0.2, random_state=42)
 
+# Creazione e compilazione del modello
 
+Architettura Sequential: impila tre livelli densi (Dense):
+
+    1. 64 neuroni con attivazione relu e input_dim=X_train.shape[1] (pari al numero di variabili chimiche).
+
+    2. 32 neuroni con attivazione relu per estrarre combinazioni non lineari più astratte.
+
+    3. Livello di output con y_train.shape[1] neuroni e attivazione softmax, che restituisce una distribuzione di probabilità su tutte le classi di qualità.
+
+Compilazione (model.compile): usa l'ottimizzatore adam, la funzione di perdita categorical_crossentropy (adatta a etichette one-hot multiclasse) e monitora l'accuracy.
 # Build and train the model
+
+
 Next we build the model. Below we have a three later model. The first layer is made up of 64 neurons, the second layer has 32, and the last layer is a softmax function that assigns probabilities to each possible class. The model outputs a probability distribution over all possible categories.
 
 

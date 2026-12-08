@@ -36,6 +36,7 @@ X_train, X_test, y_train, y_test = train_test_split(X_scaled, y, test_size=0.2, 
 
 #Costruiamo l'architettura del modello- 3 Livelli. Necessario definire che tipo di modello utilizziamo (ne esistono centinaia). La Funzione Sequential ,da tensorflow.keras , crea una rete neurale i cui livelli sono 
 #sovrapposti l'uno all'altro
+
 model = Sequential([
     Dense(64, input_dim=X_train.shape[1], activation="relu"), #Primo layer nascosto
     Dense(32, activation="relu"),                              #Secondo layer nascosto
@@ -43,18 +44,21 @@ model = Sequential([
 ])
 #Il modello utilizza la funzione di attivazione softmax
 
-model.compile(optimizer="adam", loss="categorical_crossentropy", metrics=["accuracy"]) #Questa riga addestra la rete neurale utilizzando i dati di addestramento e registra l'avanzamento dell'apprendimento.
+model.compile(optimizer="adam", loss="categorical_crossentropy", metrics=["accuracy"]) 
+
+#Questa riga addestra la rete neurale utilizzando i dati di addestramento e registra l'avanzamento dell'apprendimento.
 
 history = model.fit(X_train, y_train, epochs=50, batch_size=16, validation_split=0.2, verbose=1)
-#Questa riga testa il modello addestrato su nuovi dati per verificare con quale efficacia funzioni.
 
+
+#Testiamo il modello addestrato su nuovi dati per verificare con quale efficacia funzioni.
 
 loss, accuracy = model.evaluate(X_test, y_test, verbose=0)
 print(f"Test Accuracy: {accuracy:.2f}")
 
 
 
-
+#Grafico
 plt.plot(history.history['accuracy'], label='Train Accuracy', linestyle='solid', color='black')
 plt.plot(history.history['val_accuracy'], label='Validation Accuracy', linestyle='dashed', color='black')
 
@@ -66,6 +70,7 @@ plt.tight_layout()
 plt.show()
 
 
+#Salvataggio del modello su disco
 model.save('wine_model.keras')
 
 
