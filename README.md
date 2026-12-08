@@ -1,8 +1,8 @@
-# AI-Sommelier
-Prevedere la qualità del vino
+# AI-Sommelier-Prevedere la qualità del vino
 In questo notebook utilizzeremo un dataset sul vino proveniente da Kaggle per prevedere i punteggi di qualità assegnati dai sommelier (esseri umani).
+https://www.kaggle.com/datasets/yasserh/wine-quality-dataset
 
-Configurazione
+## Configurazione
 Iniziamo importando tutte le librerie che utilizzeremo per completare questo compito:
 
 Pandas: una libreria basata su Python per la manipolazione e l'analisi dei dati, che mette a disposizione strutture dati come i DataFrame, utili per gestire i dati strutturati in modo più efficiente.
@@ -14,3 +14,8 @@ TensorFlow: un framework di deep learning sviluppato da Google, progettato per c
 TensorFlow/Sequential e Dense: TensorFlow consente di costruire un modello di machine learning strato dopo strato. 
 "Sequential" rappresenta una pila lineare di strati in Keras (l'API di deep learning di TensorFlow), mentre "Dense" indica uno strato in cui ogni neurone è collegato a tutti i neuroni dello strato precedente.
 TensorFlow/to_categorical: converte etichette espresse come numeri interi nel formato "one-hot encoded", utile per problemi di classificazione multiclasse nell'ambito del deep learning.
+
+## Data processing
+Per garantire la validità dei nostri risultati, dobbiamo assicurarci che i dati in ingresso siano di buona qualità. Ciò richiede alcune fasi di pre-elaborazione, finalizzate a trasformare i dati nel formato corretto e a verificarne il bilanciamento statistico.
+
+Per prima cosa, definiamo le variabili X e Y: X rappresenta il nostro set di addestramento (training set), mentre Y costituisce il nostro set di validazione (validation set). Poiché l'obiettivo è prevedere la qualità, impostiamo la colonna relativa alla "qualità" come variabile Y, destinando tutti gli altri dati alla variabile X.
