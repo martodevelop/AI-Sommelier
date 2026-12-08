@@ -67,3 +67,6 @@ plt.show()
 
 
 model.save('wine_model.keras')
+
+
+
