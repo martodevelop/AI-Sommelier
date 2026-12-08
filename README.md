@@ -19,3 +19,55 @@ TensorFlow/to_categorical: converte etichette espresse come numeri interi nel fo
 Per garantire la validità dei nostri risultati, dobbiamo assicurarci che i dati in ingresso siano di buona qualità. Ciò richiede alcune fasi di pre-elaborazione, finalizzate a trasformare i dati nel formato corretto e a verificarne il bilanciamento statistico.
 
 Per prima cosa, definiamo le variabili X e Y: X rappresenta il nostro set di addestramento (training set), mentre Y costituisce il nostro set di validazione (validation set). Poiché l'obiettivo è prevedere la qualità, impostiamo la colonna relativa alla "qualità" come variabile Y, destinando tutti gli altri dati alla variabile X.
+
+
+
+X = df.drop(columns=["quality"])
+y = df["quality"]
+     
+We one-hot encode the target variable, which means converting the labels into a format where each class has its own column with a 1 in the corresponding class and 0s elsewhere. This is useful for multi-class classification problems where the model needs to learn to distinguish between multiple categories. By subtracting y.min(), we shift the class labels so that they start from 0 (e.g., if the smallest label is 3, then 3 becomes 0, 4 becomes 1, etc.).
+
+
+y = to_categorical(y - y.min())
+     
+We then scale the values to have a mean of 0 and standard deviation of 1. Many machine learning algorithms perform better when numerical features are standardized, especially methods that rely on distance and it prevents features with large values from dominating the learning process.
+
+
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+     
+We then use the prebuilt function train_test_split to split the dataset randomly such that our training set is 80% of the data and the test set is the remaining 20%.
+
+
+X_train, X_test, y_train, y_test = train_test_split(X_scaled, y, test_size=0.2, random_state=42)
+
+
+# Build and train the model
+Next we build the model. Below we have a three later model. The first layer is made up of 64 neurons, the second layer has 32, and the last layer is a softmax function that assigns probabilities to each possible class. The model outputs a probability distribution over all possible categories.
+
+
+model = Sequential([
+    Dense(64, input_dim=X_train.shape[1], activation="relu"),
+    Dense(32, activation="relu"),
+    Dense(y_train.shape[1], activation="softmax")
+])
+
+
+
+
+
+# Visualise the results
+We can now visualize the training process and compare the training and validation results.
+
+
+import matplotlib.pyplot as plt
+
+plt.plot(history.history['accuracy'], label='Train Accuracy', linestyle='solid', color='black')
+plt.plot(history.history['val_accuracy'], label='Validation Accuracy', linestyle='dashed', color='black')
+
+plt.title('Model Accuracy')
+plt.xlabel('Epochs')
+plt.ylabel('Accuracy')
+plt.legend()
+plt.tight_layout()
+plt.show()

@@ -46,8 +46,9 @@ model = Sequential([
 model.compile(optimizer="adam", loss="categorical_crossentropy", metrics=["accuracy"]) #Questa riga addestra la rete neurale utilizzando i dati di addestramento e registra l'avanzamento dell'apprendimento.
 
 history = model.fit(X_train, y_train, epochs=50, batch_size=16, validation_split=0.2, verbose=1)
-
 #Questa riga testa il modello addestrato su nuovi dati per verificare con quale efficacia funzioni.
+
+
 loss, accuracy = model.evaluate(X_test, y_test, verbose=0)
 print(f"Test Accuracy: {accuracy:.2f}")
 
